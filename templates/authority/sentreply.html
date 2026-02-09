@@ -1,0 +1,26 @@
+
+{% extends 'authority/authorityindex.html' %}
+{% block body %}
+
+  <div class="container">
+    <h2 class="mb-4">Sent Reply</h2>
+    <form method="post" action="/myapp/a_sentreply_post/">
+        {% csrf_token %}
+
+        <input type="hidden" name="id" value="{{ data.id }}">
+      <div class="row mb-3">
+        <label for="name" class="col-sm-4 ">Reply</label>
+        <div class="col-sm-8">
+            <textarea type="text" class="form-control" id="name" name="Reply" required></textarea>
+        </div>
+      </div>
+
+        <div class="row mb-3">
+        <div class="offset-sm-4 col-sm-8">
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

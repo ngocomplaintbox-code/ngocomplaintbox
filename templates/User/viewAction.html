@@ -1,0 +1,73 @@
+
+
+{% extends 'User/userindex.html' %}
+{% block body %}
+  <div class="container mt-5">
+    <h3 class="mb-4">My Sent Complaints</h3>
+
+
+
+
+                        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+    <!-- Date Filter Inputs -->
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label for="fromDate" class="form-label">From Date</label>
+        <input type="date" id="fromDate" class="form-control">
+      </div>
+      <div class="col-md-4">
+        <label for="toDate" class="form-label">To Date</label>
+        <input type="date" id="toDate" class="form-control">
+      </div>
+    </div>
+
+    <!-- Complaints Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover" id="complaintTable">
+        <thead class="table-light">
+          <tr>
+            <th>Sl. No.</th>
+            <th>Date</th>
+            <th>Authority Details</th>
+            <th>Complaint</th>
+            <th>Status</th>
+            <th>Reply</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Sample Data Rows -->
+          {% for i in data %}
+
+
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.data }}</td>
+            <td>{{ i.AUTHORITY.name }}<br>{{ i.AUTHORITY.email }}<br>{{ i.AUTHORITY.phonenumber }}</td>
+            <td>{{ i.complaint }}</td>
+            <td>{{ i.status }}</td>
+            <td>{{ i.reply }}</td>
+          </tr>
+                    {% endfor %}
+
+
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
+
+  <!-- Scripts -->
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+</body>
+</html>
